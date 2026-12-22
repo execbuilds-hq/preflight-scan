@@ -1,0 +1,33 @@
+name: PreFlight scan
+description: Scan your live site after a deploy for leaked keys, missing security headers, SEO and speed problems.
+author: Nyxx (@execbuilds)
+branding:
+  icon: send
+  color: orange
+inputs:
+  token:
+    description: The site's deploy token, from its Deploys tab on PreFlight. Store it as a secret.
+    required: true
+  fail-on:
+    description: "Fail this step while the deploy gate is closed by a problem of this severity or worse: none, high or critical. Needs Pro and the gate turned on for the site."
+    default: none
+  timeout:
+    description: Seconds to wait for the result. The scan starts about a minute after the deploy.
+    default: "600"
+  url:
+    description: PreFlight's address. Leave it as it is.
+    default: https://preflight.execbuilds.com
+outputs:
+  grade:
+    description: The site's grade, A to F.
+  score:
+    description: The site's score, 0 to 100.
+  new-findings:
+    description: How many problems this deploy added (medium or worse).
+  gate:
+    description: passed, failed or off.
+  report-url:
+    description: Link to the full report.
+runs:
+  using: node24
+  main: index.mjs
