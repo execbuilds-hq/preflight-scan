@@ -14,3 +14,14 @@ jobs:
         with:
           node-version: 24
       - run: node --test
+  # The published version must reach PreFlight from a GitHub runner. A made-up token has to be refused (the step fails);
+  # if PreFlight couldn't be reached, the step would only warn and pass.
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - id: scan
+        uses: execbuilds-hq/preflight-scan@v1
+        continue-on-error: true
+        with:
+          token: made-up-token
+      - run: test "${{ steps.scan.outcome }}" = failure
